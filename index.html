@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Полночь застряла</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <section id="intro" class="intro">
+      <p class="eyebrow">31 декабря</p>
+      <h1>Полночь застряла</h1>
+      <p class="lead">Часы в кабинете стоят на 23:59. Год не сдвинется, пока не вернутся двенадцать часов.</p>
+      <button id="startBtn" class="primary" type="button">Войти в кабинет</button>
+    </section>
+
+    <section id="game" class="game hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Кабинет</p>
+          <h2>Верни двенадцать часов</h2>
+        </div>
+        <div class="clock-wrap">
+          <div id="clockFace" class="clock-face" title="Часы">
+            <span id="clockTime">23:59</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="journalBtn" type="button">Журнал</button>
+          <button id="soundBtn" type="button">Звук: вкл</button>
+          <button id="resetBtn" type="button" class="ghost">Сначала</button>
+        </div>
+      </header>
+
+      <div class="room" id="room">
+        <button class="obj window" data-obj="window" type="button">Окно</button>
+        <button class="obj mirror" data-obj="mirror" type="button">Зеркало</button>
+        <button class="obj shelf" data-obj="shelf" type="button">Полка</button>
+        <button class="obj clockobj" data-obj="clock" type="button">Часы</button>
+        <button class="obj desk" data-obj="desk" type="button">Стол</button>
+        <button class="obj postcard" data-obj="postcard" type="button">Открытка</button>
+        <button class="obj music" data-obj="music" type="button">Шкатулка</button>
+        <button class="obj drawer" data-obj="drawer" type="button">Ящик</button>
+        <button class="obj ornament" data-obj="ornament" type="button">Игрушка</button>
+        <button class="obj fireplace" data-obj="fireplace" type="button">Камин</button>
+        <button class="obj carpet" data-obj="carpet" type="button">Ковёр</button>
+        <button class="obj candle hidden" data-obj="candle" type="button">Свеча</button>
+        <div class="room-glow"></div>
+      </div>
+
+      <footer class="inventory">
+        <p>Знаки</p>
+        <div id="tokens" class="tokens"></div>
+      </footer>
+    </section>
+
+    <section id="finale" class="finale hidden">
+      <p class="eyebrow">00:00</p>
+      <h1>С Новым годом</h1>
+      <article class="letter">
+        <p>Полночь вернулась.</p>
+        <p>Часы снова идут, и этот год можно встретить спокойно. Пусть в нём будет тепло, ясность и место для тихих вечеров.</p>
+        <p>С Новым годом.</p>
+      </article>
+      <button id="againBtn" class="primary" type="button">Пройти ещё раз</button>
+    </section>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <header>
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+      <div id="modalBody" class="modal-body"></div>
+      <footer class="modal-foot">
+        <button id="hintBtn" type="button">Подсказка</button>
+        <p id="hintText" class="hint-text"></p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
