@@ -108,8 +108,13 @@
     ],
     clock: [
       "Знаки садятся на часы не в порядке находок.",
-      "В журнале есть обрывки легенды: какой знак какому часу принадлежит.",
+      "Сначала нажми знак внизу, потом клетку часа. Легенда лежит в журнале.",
       "Когда все знаки встанут, циферблат сам подскажет начало фразы. Конец слога лежит в тёмном ходе.",
+    ],
+    journal: [
+      "Здесь только уже найденные записки.",
+      "Если какой-то строки нет, её ещё нужно найти в кабинете.",
+      "Легенда часов появляется обрывками: полка, шкатулка, ящик.",
     ],
     desk: [
       "На столе лежит записка. Прочитай её ещё раз.",
@@ -139,6 +144,7 @@
   let currentPuzzle = null;
   let snowflakes = [];
   let mazeLight = { x: 40, y: 40 };
+  let frostMask = null;
 
   const $ = (id) => document.getElementById(id);
   const intro = $("intro");
@@ -322,7 +328,7 @@
   }
 
   function openJournal() {
-    openModal("Журнал", "desk", `
+    openModal("Журнал", "journal", `
       <div class="stack">
         ${state.journal.map((item) => `<div class="journal-item">${item}</div>`).join("")}
       </div>
@@ -374,34 +380,56 @@
     }
   }
 
-  function drawFrost() {
+  function ensureFrostMask(canvas) {
+    if (frostMask) return frostMask;
+    frostMask = document.createElement("canvas");
+    frostMask.width = canvas.width;
+    frostMask.height = canvas.height;
+    const mask = frostMask.getContext("2d");
+    mask.fillStyle = "#e6f2ff";
+    mask.fillRect(0, 0, canvas.width, canvas.height);
+    return frostMask;
+  }
+
+  function paintFrost() {
     const canvas = $("frostCanvas");
     const ctx = canvas.getContext("2d");
+    paintFrostScene(ctx, canvas, false);
+    if (!(state.frost > 0.62 || flag("frost"))) {
+      ctx.drawImage(ensureFrostMask(canvas), 0, 0);
+    }
+  }
+
+  function drawFrost() {
+    const canvas = $("frostCanvas");
     if (state.frost > 0.62 || flag("frost")) {
-      paintFrostScene(ctx, canvas, false);
+      paintFrost();
       revealFrost();
       return;
     }
-    paintFrostScene(ctx, canvas, true);
+    ensureFrostMask(canvas);
+    paintFrost();
     let drawing = false;
     const wipe = (e) => {
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * canvas.width;
       const y = ((e.clientY - r.top) / r.height) * canvas.height;
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath();
-      ctx.arc(x, y, 22, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalCompositeOperation = "source-over";
+      const mask = frostMask.getContext("2d");
+      mask.globalCompositeOperation = "destination-out";
+      mask.beginPath();
+      mask.arc(x, y, 22, 0, Math.PI * 2);
+      mask.fill();
+      mask.globalCompositeOperation = "source-over";
+      paintFrost();
     };
     const measure = () => {
-      const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const img = frostMask.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
       for (let i = 3; i < img.length; i += 16) if (img[i] < 40) cleared += 1;
       state.frost = cleared / (img.length / 16);
       save();
       if (state.frost > 0.62) {
-        paintFrostScene(ctx, canvas, false);
+        paintFrost();
         revealFrost();
       }
     };
@@ -417,7 +445,7 @@
       <div class="stack">
         <div class="note">
           ${seen
-            ? "<p>В отражении иней читается прямо: <strong>СЕВЕР</strong>.</p><p>Ниже вторая строка: открытка слушается слова. Слово стоит не по росту полок.</p>"
+            ? "<p>В отражении иней читается прямо: <strong>СЕВЕР</strong>.</p><p>Ниже вторая строка: открытка слушается слова. Слово стоит не по алфавиту полок.</p>"
             : "<p>В зеркале только пустая комната. Сначала стоит взглянуть на окно.</p>"}
         </div>
       </div>
@@ -425,7 +453,7 @@
     if (seen && !flag("mirror")) {
       setFlag("mirror");
       addToken("зеркало");
-      addJournal("Зеркало: СЕВЕР. Открытка слушается слова, которое стоит не по росту полок.");
+      addJournal("Зеркало: СЕВЕР. Открытка слушается слова, которое стоит не по алфавиту полок.");
       beep(610, 0.2);
     }
   }
@@ -502,22 +530,32 @@
     const f = full.getContext("2d");
     f.fillStyle = "#0d1a2b";
     f.fillRect(0, 0, 276, 276);
+    f.strokeStyle = "#d7ecff";
+    f.lineWidth = 3;
+    f.beginPath();
+    f.moveTo(138, 58);
+    f.lineTo(78, 110);
+    f.lineTo(138, 210);
+    f.lineTo(198, 118);
+    f.closePath();
+    f.stroke();
     f.fillStyle = "#e4c48a";
     [[138, 36], [78, 110], [198, 118], [138, 210], [60, 200], [210, 200]].forEach(([x, y], i) => {
       f.beginPath();
-      f.arc(x, y, i === 0 ? 8 : 5, 0, Math.PI * 2);
+      f.arc(x, y, i === 0 ? 10 : 7, 0, Math.PI * 2);
       f.fill();
     });
-    f.strokeStyle = "#d7ecff";
+    f.strokeStyle = "#f4efe6";
+    f.lineWidth = 4;
     f.beginPath();
-    f.moveTo(138, 70);
-    f.lineTo(138, 36);
+    f.moveTo(138, 78);
+    f.lineTo(138, 28);
     f.stroke();
-    f.fillStyle = "#d7ecff";
+    f.fillStyle = "#f4efe6";
     f.beginPath();
-    f.moveTo(138, 24);
-    f.lineTo(132, 40);
-    f.lineTo(144, 40);
+    f.moveTo(138, 16);
+    f.lineTo(128, 36);
+    f.lineTo(148, 36);
     f.fill();
     const col = index % 3;
     const row = Math.floor(index / 3);
@@ -604,7 +642,7 @@
         <div class="keys">
           ${["до", "ре", "ми", "фа", "соль", "ля", "си"].map((n) => `<button class="key" type="button" data-note="${n}">${n}</button>`).join("")}
         </div>
-        <button id="playBox" type="button">Завести шкатулку</button>
+        <button id="playBox" class="primary" type="button">Завести шкатулку</button>
         <div class="row">
           <input id="musicInput" type="text" maxlength="8" placeholder="Две цифры" />
           <button id="musicBtn" type="button">Проверить</button>
@@ -683,7 +721,7 @@
     const wrap = $("nonoWrap");
     if (!wrap) return;
     let html = `<div class="nonogram" style="grid-template-columns: 72px repeat(10, 28px)">`;
-    html += `<div></div>` + COL_CLUES.map((c) => `<div class="clue">${c.join("<br>")}</div>`).join("");
+    html += `<div></div>` + COL_CLUES.map((c) => `<div class="clue col-clue">${c.join("<br>")}</div>`).join("");
     for (let r = 0; r < 10; r++) {
       html += `<div class="clue">${ROW_CLUES[r].join(" ")}</div>`;
       for (let c = 0; c < 10; c++) {
@@ -780,7 +818,7 @@
       $("starCanvas").onclick = canvas.onclick;
       if (next.length === 4) {
         if (!flag("ornament") || !flag("mirror")) {
-          $("starMsg").innerHTML = `<span class="bad">Путь похож на верный, но без севера и стрелки игрушки он не открывает цифры.</span>`;
+          $("starMsg").innerHTML = `<span class="bad">Путь похож на верный, но без зеркала и собранной игрушки цифры не проступают.</span>`;
           return;
         }
         $("starMsg").innerHTML = `<span class="ok">На небе проступили цифры 3 и 6.</span>`;
@@ -807,6 +845,10 @@
     `);
     $("lockBtn").onclick = () => {
       const val = $("lockInput").value.replace(/\D/g, "");
+      if (!flag("music") || !flag("carpet") || !flag("stars")) {
+        $("lockMsg").innerHTML = `<span class="bad">Цифр ещё не хватает. Сначала шкатулка, ковёр и небо.</span>`;
+        return;
+      }
       if (val === "241836") {
         $("lockMsg").innerHTML = `<span class="ok">Ящик открыт. Внутри свеча и обрывок легенды.</span>`;
         if (!flag("lock")) {
@@ -827,13 +869,22 @@
     if (!flag("lock")) return;
     openModal("Свеча", "candle", `
       <div class="stack">
-        <p>За ковром тёмный ход. Свеча светит только вокруг курсора. Собери три искры и выйди в нижний правый проход. Ходи стрелками или WASD.</p>
+        <p>За ковром тёмный ход. Свеча светит только вокруг курсора. Собери три искры и выйди в нижний правый проход. Ходи стрелками, кнопками ниже или WASD.</p>
+        <div class="maze-pad">
+          <button type="button" data-maze="ArrowUp">↑</button>
+          <button type="button" data-maze="ArrowLeft">←</button>
+          <button type="button" data-maze="ArrowDown">↓</button>
+          <button type="button" data-maze="ArrowRight">→</button>
+        </div>
         <canvas id="mazeCanvas" class="puzzle" width="440" height="440"></canvas>
         <p id="mazeMsg"></p>
       </div>
     `);
     drawMaze();
     window.onkeydown = onMazeKey;
+    modalBody.querySelectorAll("[data-maze]").forEach((btn) => {
+      btn.onclick = () => onMazeKey({ key: btn.dataset.maze, preventDefault() {} });
+    });
   }
 
   function onMazeKey(e) {
@@ -918,7 +969,7 @@
     const legendReady = flag("shelf") && flag("music") && flag("lock");
     openModal("Часы", "clock", `
       <div class="stack">
-        <p>На циферблате двенадцать пустых мест. Поставь знаки по легенде, не по порядку находок.</p>
+        <p>На циферблате двенадцать пустых мест. Сначала нажми знак внизу, потом клетку часа. Порядок бери из легенды, не из находок.</p>
         <p>${legendReady ? "Легенда собрана в журнале." : "Легенда ещё неполная. Обрывки лежат в полке, шкатулке и ящике."}</p>
         <div class="hours" id="hours"></div>
         <div class="tokens" id="clockTokens"></div>
@@ -1007,12 +1058,14 @@
   $("resetBtn").onclick = () => {
     if (!confirm("Начать квест сначала?")) return;
     state = defaultState();
+    frostMask = null;
     save();
     showScreen();
   };
   $("againBtn").onclick = () => {
     state = defaultState();
     state.started = true;
+    frostMask = null;
     save();
     showScreen();
   };
