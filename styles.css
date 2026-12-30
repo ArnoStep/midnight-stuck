@@ -45,6 +45,185 @@ body {
   gap: 16px;
 }
 
+.finale {
+  place-content: start center;
+  justify-items: center;
+  padding: 36px 20px 48px;
+  gap: 14px;
+}
+
+.finale h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.95;
+}
+
+.finale-lead {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.finale-progress {
+  margin: 0;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.house {
+  position: relative;
+  width: min(860px, 100%);
+  margin: 8px auto 0;
+  padding: 18px 18px 22px;
+}
+
+.garland {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 92px;
+  height: 18px;
+  background:
+    radial-gradient(circle at 8% 50%, #e4c48a 0 4px, transparent 5px),
+    radial-gradient(circle at 22% 70%, #d7ecff 0 4px, transparent 5px),
+    radial-gradient(circle at 36% 40%, #e7a0a0 0 4px, transparent 5px),
+    radial-gradient(circle at 50% 70%, #e4c48a 0 4px, transparent 5px),
+    radial-gradient(circle at 64% 40%, #d7ecff 0 4px, transparent 5px),
+    radial-gradient(circle at 78% 70%, #e7a0a0 0 4px, transparent 5px),
+    radial-gradient(circle at 92% 50%, #e4c48a 0 4px, transparent 5px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.house-roof {
+  height: 96px;
+  margin: 0 36px -1px;
+  background: linear-gradient(180deg, #5a3b28, #2c1c14);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+.house-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 22px 18px 78px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 22px 22px;
+  background:
+    linear-gradient(180deg, rgba(58, 39, 28, 0.35), rgba(18, 14, 12, 0.2)),
+    linear-gradient(#2a211c, #1a1410);
+  box-shadow: var(--shadow);
+}
+
+.wish-window {
+  position: relative;
+  min-height: 188px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 6px solid #5a3b28;
+  background: #102033;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px rgba(228, 196, 138, 0.28);
+}
+
+.wish-pane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 12px 28px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 214, 140, 0.28), transparent 46%),
+    linear-gradient(#1b3148, #122033);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wish-to {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+}
+
+.wish-text {
+  color: var(--frost);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, #6a4630, #3d271c);
+  transition: transform 0.55s ease;
+  z-index: 1;
+}
+
+.shutter.left { left: 0; }
+.shutter.right { right: 0; }
+
+.wish-window.open .shutter.left { transform: translateX(-102%); }
+.wish-window.open .shutter.right { transform: translateX(102%); }
+.wish-window.open .wish-pane { opacity: 1; transform: none; }
+.wish-window.open {
+  box-shadow: inset 0 0 0 2px rgba(228, 196, 138, 0.45), 0 0 22px rgba(228, 196, 138, 0.18);
+}
+
+.wish-window.open .sill { opacity: 0; }
+.wish-window.open .wish-pane { padding-bottom: 14px; }
+
+.sill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 4px 6px;
+  background: rgba(20, 12, 8, 0.72);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.house-door {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: 54px;
+  height: 68px;
+  transform: translateX(-50%);
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(#6a4630, #3a2418);
+  box-shadow: inset 0 0 0 2px rgba(228, 196, 138, 0.28);
+}
+
+.house-door span {
+  position: absolute;
+  right: 10px;
+  top: 32px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.finale-close {
+  max-width: 520px;
+  margin: 4px auto 0;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
 .eyebrow {
   margin: 0;
   letter-spacing: 0.22em;
@@ -363,4 +542,12 @@ input[type="text"] {
   .topbar { grid-template-columns: 1fr; }
   .top-actions { justify-content: flex-start; }
   .room { height: 620px; }
+}
+
+@media (max-width: 700px) {
+  .house-wall { grid-template-columns: repeat(2, 1fr); padding-bottom: 84px; }
+  .wish-window { min-height: 210px; }
+  .wish-text { font-size: 13px; }
+  .house-roof { margin: 0 18px -1px; height: 72px; }
+  .finale-close { font-size: 22px; }
 }

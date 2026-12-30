@@ -218,7 +218,31 @@
     intro.classList.toggle("hidden", state.started);
     game.classList.toggle("hidden", !state.started || state.finished);
     finale.classList.toggle("hidden", !state.finished);
+    if (state.finished) initFinale();
     renderTokens();
+  }
+
+  function initFinale() {
+    const windows = [...document.querySelectorAll(".wish-window")];
+    windows.forEach((btn) => {
+      btn.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.onclick = () => {
+        if (btn.classList.contains("open")) return;
+        btn.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        beep(660, 0.12, "triangle", 0.04);
+        updateFinaleProgress();
+      };
+    });
+    updateFinaleProgress();
+  }
+
+  function updateFinaleProgress() {
+    const windows = [...document.querySelectorAll(".wish-window")];
+    const open = windows.filter((btn) => btn.classList.contains("open")).length;
+    $("finaleProgress").textContent = `Открыто окон: ${open} из ${windows.length}`;
+    $("finaleClose").classList.toggle("hidden", open < windows.length);
   }
 
   function openModal(title, puzzle, html) {
@@ -994,16 +1018,29 @@
       <div class="stack">
         <p>На циферблате двенадцать пустых мест. Сначала нажми знак внизу, потом клетку часа. Порядок бери из легенды, не из находок.</p>
         <p>${legendReady ? "Легенда собрана в журнале." : "Легенда ещё неполная. Обрывки лежат в полке, шкатулке и ящике."}</p>
-        <div class="hours" id="hours"></div>
-        <div class="tokens" id="clockTokens"></div>
+        <p id="clockMsg"></p>
         <div class="row">
           <input id="phraseInput" type="text" placeholder="Фраза с циферблата" />
           <button id="phraseBtn" type="button">Пустить часы</button>
         </div>
-        <p id="clockMsg"></p>
+        <div class="hours" id="hours"></div>
+        <div class="tokens" id="clockTokens"></div>
       </div>
     `);
     let selected = null;
+    const hoursFilled = () => Array.from({ length: 12 }, (_, i) => Boolean(state.hours[i + 1])).every(Boolean);
+    const hoursPlaced = () => Array.from({ length: 12 }, (_, i) => state.hours[i + 1] === HOUR_MAP[i + 1]).every(Boolean);
+    const showClockStatus = () => {
+      if (hoursPlaced()) {
+        $("clockMsg").innerHTML = `<span class="ok">Циферблат подсказывает начало: ПОЛНОЧЬ ВЕРНУ...</span>`;
+        return;
+      }
+      if (hoursFilled()) {
+        $("clockMsg").innerHTML = `<span class="bad">Знаки стоят не на своих часах.</span>`;
+        return;
+      }
+      $("clockMsg").textContent = "";
+    };
     const render = () => {
       $("hours").innerHTML = Array.from({ length: 12 }, (_, i) => {
         const h = i + 1;
@@ -1024,12 +1061,12 @@
       $("clockTokens").querySelectorAll("[data-token]").forEach((btn) => {
         btn.onclick = () => { selected = btn.dataset.token; };
       });
+      showClockStatus();
     };
     render();
     $("phraseBtn").onclick = () => {
-      const placed = Array.from({ length: 12 }, (_, i) => state.hours[i + 1] === HOUR_MAP[i + 1]).every(Boolean);
-      const phrase = $("phraseInput").value.trim().toUpperCase();
-      if (!placed) {
+      const phrase = $("phraseInput").value.trim().toUpperCase().replaceAll("Ё", "Е");
+      if (!hoursPlaced()) {
         $("clockMsg").innerHTML = `<span class="bad">Знаки стоят не на своих часах.</span>`;
         return;
       }

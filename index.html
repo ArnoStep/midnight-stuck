@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=finale5" />
 </head>
 <body>
   <div id="app">
@@ -62,12 +62,71 @@
 
     <section id="finale" class="finale hidden">
       <p class="eyebrow">00:00</p>
-      <h1>С Новым годом</h1>
-      <article class="letter">
-        <p>Полночь вернулась.</p>
-        <p>Часы снова идут, и этот год можно встретить спокойно. Пусть в нём будет тепло, ясность и место для тихих вечеров.</p>
-        <p>С Новым годом.</p>
-      </article>
+      <h1>С наступающим<br />Новым годом</h1>
+      <p class="finale-lead">Даша и Женя, полночь вернулась. Откройте окна этого дома — за каждым своё пожелание.</p>
+      <p id="finaleProgress" class="finale-progress">Открыто окон: 0 из 6</p>
+      <div class="house" id="finaleHouse">
+        <div class="garland" aria-hidden="true"></div>
+        <div class="house-roof" aria-hidden="true"></div>
+        <div class="house-wall">
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Даше</span>
+              <span class="wish-text">Пусть этот год будет твоим: тёплым, спокойным и смелым там, где хочется нового.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Даша</span>
+          </button>
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Жене</span>
+              <span class="wish-text">Пусть в новом году будет много смеха, верных друзей и дней, которые хочется запомнить.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Женя</span>
+          </button>
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Вам двоим</span>
+              <span class="wish-text">Пусть рядом всегда будет сестра: делиться радостью и не оставаться одной.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Сёстры</span>
+          </button>
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Дому</span>
+              <span class="wish-text">Пусть в окнах горит свет, а дома всегда найдётся место, куда хочется вернуться.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Дом</span>
+          </button>
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Полуночи</span>
+              <span class="wish-text">Часы снова идут. Этот год можно встретить спокойно, без спешки и с лёгким сердцем.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Полночь</span>
+          </button>
+          <button class="wish-window" type="button" aria-expanded="false">
+            <span class="wish-pane">
+              <span class="wish-to">Желанию</span>
+              <span class="wish-text">Загадайте желание вместе. Пусть оно сбудется тихо и по-настоящему.</span>
+            </span>
+            <span class="shutter left" aria-hidden="true"></span>
+            <span class="shutter right" aria-hidden="true"></span>
+            <span class="sill">Желание</span>
+          </button>
+        </div>
+        <div class="house-door" aria-hidden="true"><span></span></div>
+      </div>
+      <p id="finaleClose" class="finale-close hidden">Даша и Женя, с наступающим Новым годом. Пусть он будет добрым к вам обеим.</p>
       <button id="againBtn" class="primary" type="button">Пройти ещё раз</button>
     </section>
   </div>
