@@ -133,11 +133,32 @@
     hours: {},
     hints: {},
     frost: 0,
-    ornament: [1, 2, 3, 1, 2, 3, 2, 1, 3],
+    ornament: [0, 2, 0, 1, 2, 3, 2, 1, 3],
     nonogram: Array(100).fill(0),
     mazeTaken: [],
     mazePos: [1, 1],
   });
+
+  const ORNAMENT_LOCKED = [0, 2];
+
+  function normalizeOrnament(list) {
+    const next = Array.isArray(list) ? list.slice(0, 9) : defaultState().ornament.slice();
+    while (next.length < 9) next.push(0);
+    ORNAMENT_LOCKED.forEach((i) => {
+      next[i] = 0;
+    });
+    return next;
+  }
+
+  function load() {
+    try {
+      const loaded = { ...defaultState(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || "{}") };
+      loaded.ornament = normalizeOrnament(loaded.ornament);
+      return loaded;
+    } catch {
+      return defaultState();
+    }
+  }
 
   let state = load();
   let audio = null;
@@ -158,14 +179,6 @@
   const clockTime = $("clockTime");
   const clockFace = $("clockFace");
   const candleBtn = document.querySelector(".candle");
-
-  function load() {
-    try {
-      return { ...defaultState(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || "{}") };
-    } catch {
-      return defaultState();
-    }
-  }
 
   function save() {
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
@@ -566,26 +579,36 @@
   function openOrnament() {
     openModal("Игрушка", "ornament", `
       <div class="stack">
-        <p>Ёлочная игрушка разбита. Нажми на осколок, чтобы повернуть его.</p>
+        <p>Ёлочная игрушка разбита. Нажми на осколок, чтобы повернуть его. Пустые углы уже стоят на месте.</p>
         <div class="ornament-grid" id="ornGrid"></div>
         <p id="ornMsg"></p>
       </div>
     `);
     const grid = $("ornGrid");
+    state.ornament = normalizeOrnament(state.ornament);
+    save();
     const render = () => {
       grid.innerHTML = "";
       state.ornament.forEach((rot, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
+        const locked = ORNAMENT_LOCKED.includes(i);
+        const cell = document.createElement(locked ? "div" : "button");
+        if (locked) {
+          cell.className = "locked";
+          cell.setAttribute("aria-hidden", "true");
+        } else {
+          cell.type = "button";
+        }
         const canvas = document.createElement("canvas");
-        drawOrnamentPiece(canvas, i, rot);
-        btn.appendChild(canvas);
-        btn.onclick = () => {
-          state.ornament[i] = (state.ornament[i] + 1) % 4;
-          save();
-          render();
-        };
-        grid.appendChild(btn);
+        drawOrnamentPiece(canvas, i, locked ? 0 : rot);
+        cell.appendChild(canvas);
+        if (!locked) {
+          cell.onclick = () => {
+            state.ornament[i] = (state.ornament[i] + 1) % 4;
+            save();
+            render();
+          };
+        }
+        grid.appendChild(cell);
       });
       if (state.ornament.every((r) => r === 0)) {
         $("ornMsg").innerHTML = `<span class="ok">Стрелка указывает на верхнюю звезду.</span>`;

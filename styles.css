@@ -318,12 +318,19 @@ canvas.puzzle {
   justify-content: center;
 }
 
-.ornament-grid button {
+.ornament-grid button,
+.ornament-grid .locked {
   width: 92px;
   height: 92px;
   padding: 0;
   border-radius: 10px;
   overflow: hidden;
+}
+
+.ornament-grid .locked {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: default;
 }
 
 .ornament-grid canvas { width: 92px; height: 92px; display: block; }
