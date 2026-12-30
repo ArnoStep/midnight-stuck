@@ -57,6 +57,21 @@ body {
   line-height: 0.95;
 }
 
+.finale-emoji {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.candy-cane {
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
 .finale-lead {
   max-width: 560px;
   margin: 0 auto;
@@ -546,8 +561,8 @@ input[type="text"] {
 
 @media (max-width: 700px) {
   .house-wall { grid-template-columns: repeat(2, 1fr); padding-bottom: 84px; }
-  .wish-window { min-height: 210px; }
-  .wish-text { font-size: 13px; }
+  .wish-window { min-height: 248px; }
+  .wish-text { font-size: 12px; }
   .house-roof { margin: 0 18px -1px; height: 72px; }
   .finale-close { font-size: 22px; }
 }
