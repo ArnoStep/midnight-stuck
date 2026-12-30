@@ -1095,8 +1095,9 @@
   $("modalClose").onclick = closeModal;
   $("hintBtn").onclick = () => {
     if (!currentPuzzle || !HINTS[currentPuzzle]) return;
-    const level = Math.min(2, state.hints[currentPuzzle] || 0);
-    hintText.textContent = HINTS[currentPuzzle][level];
+    const hints = HINTS[currentPuzzle];
+    const level = (state.hints[currentPuzzle] || 0) % hints.length;
+    hintText.textContent = hints[level];
     state.hints[currentPuzzle] = level + 1;
     save();
   };
